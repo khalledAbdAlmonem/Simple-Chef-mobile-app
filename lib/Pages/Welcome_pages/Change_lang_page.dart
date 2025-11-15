@@ -32,21 +32,25 @@ class ChangeLangPage extends StatelessWidget {
                 width: 120,
               ),
               SizedBox(height: 16),
-              Text(
-                "Welcome to Chef App".tr(),
-                style: TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 36,
-                  color: Colors.black,
+              Center(
+                child: Text(
+                  "Welcome to Chef App".tr(),
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 36,
+                    color: Colors.black,
+                  ),
                 ),
               ),
               SizedBox(height: 54),
-              Text(
-                "Please choose your language".tr(),
-                style: TextStyle(
-                  fontWeight: FontWeight.w400,
-                  fontSize: 24,
-                  color: Colors.black,
+              Center(
+                child: Text(
+                  "Please choose your language".tr(),
+                  style: TextStyle(
+                    fontWeight: FontWeight.w400,
+                    fontSize: 24,
+                    color: Colors.black,
+                  ),
                 ),
               ),
               SizedBox(height: 120),

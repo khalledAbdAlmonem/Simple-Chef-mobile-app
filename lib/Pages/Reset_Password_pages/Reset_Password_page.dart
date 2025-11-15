@@ -8,16 +8,20 @@ class SendCodePage extends StatefulWidget {
 }
 
 class _SendCodePageState extends State<SendCodePage> {
-  bool _obscureNewPass = false;
-  bool _obscureConfirmPass = false;
+  bool _obscureNewPass = true;
+  bool _obscureConfirmPass = true;
+
+  TextEditingController newPasswordController = TextEditingController();
+  TextEditingController confrimNewPasswordController = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: myAppBar(text: "Create new password"),
       body: Padding(
         padding: EdgeInsets.symmetric(horizontal: 24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+        child: ListView(
+          // crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(height: 40),
             SizedBox.square(
@@ -31,81 +35,29 @@ class _SendCodePageState extends State<SendCodePage> {
               textAlign: TextAlign.center,
             ),
             SizedBox(height: 30),
-            TextField(
-              decoration: InputDecoration(
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide(color: Colors.orange, width: 2.5),
-                ),
-                hintText: "New password".tr(),
-                suffixIcon: IconButton(
-                  icon: Icon(
-                    _obscureNewPass
-                        ? Icons.visibility_off_outlined
-                        : Icons.visibility_outlined,
-                    color: Colors.orange.shade300,
-                  ),
-                  onPressed: () {
-                    setState(() {
-                      _obscureNewPass = !_obscureNewPass;
-                    });
-                  },
-                ),
-              ),
-              onSubmitted: (value) {},
+            inputTextFieldObscure(
+              controller: newPasswordController,
+              hintText: "New password",
+              obscureText: _obscureNewPass,
+              onPressedIcon: () {
+                setState(() {
+                  _obscureNewPass = !_obscureNewPass;
+                });
+              },
             ),
             SizedBox(height: 30),
-            TextField(
-              decoration: InputDecoration(
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                focusedBorder: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide(color: Colors.orange, width: 2.5),
-                ),
-                hintText: "Confirm password".tr(),
-                suffixIcon: IconButton(
-                  icon: Icon(
-                    _obscureConfirmPass
-                        ? Icons.visibility_off_outlined
-                        : Icons.visibility_outlined,
-                    color: Colors.orange.shade300,
-                  ),
-                  onPressed: () {
-                    setState(() {
-                      _obscureConfirmPass = !_obscureConfirmPass;
-                    });
-                  },
-                ),
-              ),
-              onSubmitted: (value) {},
+            inputTextFieldObscure(
+              controller: confrimNewPasswordController,
+              hintText: "Confirm New password",
+              obscureText: _obscureConfirmPass,
+              onPressedIcon: () {
+                setState(() {
+                  _obscureConfirmPass = !_obscureConfirmPass;
+                });
+              },
             ),
             SizedBox(height: 26),
-            InkWell(
-              child: Container(
-                width: 327,
-                height: 42,
-                decoration: BoxDecoration(
-                  color: Colors.orange,
-                  borderRadius: BorderRadius.circular(8),
-                ),
-                child: Center(
-                  child: Text(
-                    "Reset Password".tr(),
-                    style: TextStyle(
-                      fontSize: 24,
-                      fontWeight: FontWeight.w700,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-              ),
-              onTap: () {},
-            ),
+            mainBottomPage(buttonText: "Reset Passowrd", onPressed: () {}),
           ],
         ),
       ),
