@@ -8,7 +8,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 
 class ProductBloc extends Bloc<ProductEvent, ProductState> {
   late Usermodel user;
-  late List<Productmodel> ProductsList;
+  late List<Productmodel> productsList;
 
   LoginServices services = LoginServices();
 
@@ -42,8 +42,8 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
     on<GetUserProduct>((event, emit) async {
       emit(Leading());
       try {
-        ProductsList = await services.GetProducts(event.LanguageCode);
-        emit(LeadedProducts(Products: ProductsList));
+        productsList = await services.getProducts(event.LanguageCode);
+        emit(LeadedProducts(Products: productsList));
       } catch (e) {
         if (e is EmptyDataException) {
           emit(EmptyDataState());
@@ -61,10 +61,36 @@ class ProductBloc extends Bloc<ProductEvent, ProductState> {
       }
     });
 
-    on<DeleteMealEvent>((event, emit) => services.DeleteMeal(event.index));
+    on<GetOneMeal>((event, emit) async {
+      emit(Leading());
+      try {
+        Productmodel meal;
+        meal = await services.getOneMeal(event.mealIndex, event.languageCode);
+        emit(LeadedMeal(meal: meal));
+      } catch (e) {
+        if (e is EmptyDataException) {
+          emit(EmptyDataState());
+        } else if (e is NoAuthorizeException) {
+          emit(NoAuthorizeState());
+        } else if (e is NoEnterNetException) {
+          emit(NoEnternetState());
+        } else if (e is ServerException) {
+          emit(ServerErrorState());
+        } else if (e is NonKnowErrorException) {
+          emit(ErorrState(error_massage: e.error_massage));
+        } else {
+          emit(ErorrState(error_massage: "UnKnowError"));
+        }
+      }
+    });
+
+    on<DeleteMealEvent>((event, emit) => services.deleteMeal(event.index));
 
     on<AddMeal>((event, emit) => services.addMeal(event.meal));
 
-    on<Logout>((event, emit) => services.logout(),);
+    on<Logout>((event, emit) {
+      emit(InitState());
+      services.logout();
+    });
   }
 }

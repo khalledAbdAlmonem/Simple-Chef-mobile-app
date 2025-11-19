@@ -26,94 +26,95 @@ class _AddMealPageState extends State<AddMealPage> {
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
-          child: Column(
-            spacing: 24,
-            crossAxisAlignment: CrossAxisAlignment.center,
+          child: ListView(
             children: [
-              // Edit Picture
-              editImageProvider(
-                image: AssetImage('assets/Pictures/avatarboy.png'),
-                onTap: () {},
-              ),
-              inputTextField(controller: nameController, hintText: "Name"),
-              inputTextField(
-                controller: priceCntroller,
-                hintText: "Price",
-                isDeigitsOnly: true,
-              ),
-              DropdownButtonFormField<String>(
-                value: categoryValue,
-                decoration: InputDecoration(
-                  labelText: "Category".tr(),
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(8),
+              Column(
+                spacing: 24,
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  // Edit Picture
+                  editImageProvider(
+                    image: AssetImage('assets/Pictures/avatarboy.png'),
+                    onTap: () {},
                   ),
-                  contentPadding: EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 16,
+                  inputTextField(controller: nameController, hintText: "Name"),
+                  inputTextField(
+                    controller: priceCntroller,
+                    hintText: "Price",
+                    isDeigitsOnly: true,
                   ),
-                ),
-                icon: Icon(Icons.keyboard_arrow_down_rounded),
-                items: ["Main Course".tr(), "Salad".tr(), "Dessert".tr()].map((
-                  cat,
-                ) {
-                  return DropdownMenuItem(value: cat, child: Text(cat));
-                }).toList(),
-                onChanged: (value) {
-                  setState(() {
-                    categoryValue = value;
-                  });
-                },
-              ),
-              inputTextField(
-                controller: descriptionController,
-                hintText: "Description",
-              ),
-              doubleRadio(firstValue: "Number", secondValue: "Quantity"),
-              Padding(
-                padding: EdgeInsets.only(top: 55),
-                child: mainBottomPage(
-                  buttonText: "Add Meal",
-                  onPressed: () {
-                    if (nameController.text.isEmpty) {
-                      MySnackBar(
-                        context: context,
-                        text: "Please enter the name of meal",
-                      );
-                    } else if (priceCntroller.text.isEmpty ||
-                        priceCntroller.text == "0") {
-                      MySnackBar(
-                        context: context,
-                        text: "Please enter the price of meal",
-                      );
-                    } else if (categoryValue == null) {
-                      MySnackBar(
-                        context: context,
-                        text: "Please enter the category of meal",
-                      );
-                    } else {
-                      context.read<ProductBloc>().add(
-                        AddMeal(
-                          meal: Productmodel(
-                            name: nameController.text,
-                            id: 999,
-                            description: descriptionController.text,
-                            price: double.parse(priceCntroller.text),
-                            category: categoryValue!,
-                            image: "",
-                          ),
-                        ),
-                      );
+                  DropdownButtonFormField<String>(
+                    value: categoryValue,
+                    decoration: InputDecoration(
+                      labelText: "Category".tr(),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      contentPadding: EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 16,
+                      ),
+                    ),
+                    icon: Icon(Icons.keyboard_arrow_down_rounded),
+                    items: ["Main Course".tr(), "Salad".tr(), "Dessert".tr()]
+                        .map((cat) {
+                          return DropdownMenuItem(value: cat, child: Text(cat));
+                        })
+                        .toList(),
+                    onChanged: (value) {
                       setState(() {
-                        nameController = TextEditingController();
-                        priceCntroller = TextEditingController();
-                        descriptionController = TextEditingController();
-                        categoryValue = null;
-                        numberOrQuitityValue = "Number";
+                        categoryValue = value;
                       });
-                    }
-                  },
-                ),
+                    },
+                  ),
+                  inputTextField(
+                    controller: descriptionController,
+                    hintText: "Description",
+                  ),
+                  doubleRadio(firstValue: "Number", secondValue: "Quantity"),
+                  mainBottomPage(
+                    buttonText: "Add Meal",
+                    onPressed: () {
+                      if (nameController.text.isEmpty) {
+                        MySnackBar(
+                          context: context,
+                          text: "Please enter the name of meal",
+                        );
+                      } else if (priceCntroller.text.isEmpty ||
+                          priceCntroller.text == "0") {
+                        MySnackBar(
+                          context: context,
+                          text: "Please enter the price of meal",
+                        );
+                      } else if (categoryValue == null) {
+                        MySnackBar(
+                          context: context,
+                          text: "Please enter the category of meal",
+                        );
+                      } else {
+                        context.read<ProductBloc>().add(
+                          AddMeal(
+                            meal: Productmodel(
+                              name: nameController.text,
+                              id: 999,
+                              description: descriptionController.text,
+                              price: double.parse(priceCntroller.text),
+                              category: categoryValue!,
+                              image: "",
+                            ),
+                          ),
+                        );
+                        setState(() {
+                          nameController = TextEditingController();
+                          priceCntroller = TextEditingController();
+                          descriptionController = TextEditingController();
+                          categoryValue = null;
+                          numberOrQuitityValue = "Number";
+                        });
+                      }
+                    },
+                  ),
+                ],
               ),
             ],
           ),

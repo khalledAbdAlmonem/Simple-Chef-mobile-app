@@ -6,7 +6,7 @@ import 'package:chef_app_project/Models/UserModel.dart';
 
 class LoginServices {
   String url = "https://simple-chef-app.onrender.com/";
-  late String Token;
+  late String token;
 
   List<Productmodel> products = [];
 
@@ -15,10 +15,10 @@ class LoginServices {
   Future<bool> Login(Usermodel user) async {
     if (await InternetConnectionChecker.instance.hasConnection) {
       try {
-        Response response = await dio.post(url + "login", data: user.toMap());
+        Response response = await dio.post("${url}login", data: user.toMap());
 
         if (response.statusCode! <= 299) {
-          Token = response.data!["access_token"];
+          token = response.data!["access_token"];
           return true;
         } else if (response.statusCode == 401) {
           throw IncorrectUsernameOrPasswordException();
@@ -36,22 +36,22 @@ class LoginServices {
     }
   }
 
-  Future<List<Productmodel>> GetProducts(String LanguageCode) async {
+  Future<List<Productmodel>> getProducts(String languageCode) async {
     if (products.isEmpty) {
       if (await InternetConnectionChecker.instance.hasConnection) {
         try {
           Response response = await dio.get(
-            url + "products",
+            "${url}products",
             options: Options(
               headers: {
-                "Accept-Language": LanguageCode,
-                "Authorization": "Bearer " + Token,
+                "Accept-Language": languageCode,
+                "Authorization": "Bearer $token",
               },
             ),
           );
           if (response.statusCode! < 299) {
-            List<dynamic> ProductsMaps = (response.data!['products']);
-            for (Map<String, dynamic> M in ProductsMaps) {
+            List<dynamic> productsMaps = (response.data!['products']);
+            for (Map<String, dynamic> M in productsMaps) {
               products.add(Productmodel.fromMap(M));
             }
             if (products.isNotEmpty) {
@@ -77,28 +77,63 @@ class LoginServices {
       } else {
         throw NoEnterNetException();
       }
-    }else{
+    } else {
       return products;
     }
   }
 
-  void DeleteMeal (int index){
+  Future<Productmodel> getOneMeal(int mealIndex, String languageCode) async {
+    if (await InternetConnectionChecker.instance.hasConnection) {
+      try {
+        Response response = await dio.get(
+          "${url}products/${mealIndex.toString()}",
+          options: Options(
+            headers: {
+              "Accept-Language": languageCode,
+              "Authorization": "Bearer $token",
+            },
+          ),
+        );
+        if (response.statusCode! < 299) {
+          return Productmodel.fromMap(response.data!);
+        } else {
+          if (response.statusCode! == 401) {
+            throw NoAuthorizeException();
+          } else {
+            throw ServerException();
+          }
+        }
+      } on EmptyDataException {
+        rethrow;
+      } on NoAuthorizeException {
+        rethrow;
+      } on ServerException {
+        rethrow;
+      } catch (e) {
+        throw NonKnowErrorException(error_massage: e.toString());
+      }
+    } else {
+      throw NoEnterNetException();
+    }
+  }
+
+  void deleteMeal(int index) {
     List<Productmodel> newProducts = [];
-    for(int i = 0 ; i < products.length ; i++){
-      if(i != index){
+    for (int i = 0; i < products.length; i++) {
+      if (i != index) {
         newProducts.add(products[i]);
       }
     }
     products = newProducts;
   }
 
-  void addMeal(Productmodel meal){
+  void addMeal(Productmodel meal) {
     meal.id = products.length + 1;
     products.add(meal);
-  } 
+  }
 
-  void logout(){
-    Token = "";
+  void logout() {
+    token = "";
     products = [];
   }
 }

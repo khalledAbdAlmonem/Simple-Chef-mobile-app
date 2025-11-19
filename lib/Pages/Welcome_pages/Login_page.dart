@@ -89,6 +89,8 @@ class _LoginPageState extends State<LoginPage> {
                     usernameController = TextEditingController();
                     passwordController = TextEditingController();
                     controller.jumpToPage((controller.page! + 1).toInt());
+                  } else if(state is InitState){
+                    // Nothing
                   } else {
                     MySnackBar(
                       context: context,
@@ -110,6 +112,8 @@ class _LoginPageState extends State<LoginPage> {
                         ),
                       ),
                     );
+                    usernameController.clear();
+                    passwordController.clear();
                   }
                 },
               ),

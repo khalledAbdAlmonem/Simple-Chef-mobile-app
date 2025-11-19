@@ -14,6 +14,13 @@ class LeadedProducts extends ProductState {
 
 class LeadedToken extends ProductState {}
 
+class LeadedMeal extends ProductState {
+  Productmodel meal;
+  LeadedMeal({
+    required this.meal,
+  });
+}
+
 class Leading extends ProductState {}
 
 class DeleteMealSate extends ProductState{}

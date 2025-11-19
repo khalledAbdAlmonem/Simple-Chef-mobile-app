@@ -11,6 +11,15 @@ class GetUserProduct extends ProductEvent {
   });
 }
 
+class GetOneMeal extends ProductEvent {
+  int mealIndex;
+  String languageCode;
+  GetOneMeal({
+    required this.mealIndex,
+    required this.languageCode,
+  });
+}
+
 class Login extends ProductEvent {
   Usermodel usermodel;
   Login({

@@ -82,6 +82,7 @@ class _EditProfilePageState extends State<EditProfilePage> {
                       descriptionController = TextEditingController();
                       locationController = TextEditingController();
                     });
+                    Future.delayed(Duration(milliseconds: 500) , () => Navigator.pop(context),);
                   },
                 ),
               ],
